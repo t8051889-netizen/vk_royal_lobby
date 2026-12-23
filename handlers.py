@@ -201,6 +201,41 @@ async def handle_all_messages(message: Message):
             await message.answer(f"✅ Добавлено в базу:\nИмя: {name}\nРоль: {role}\nТип: {target_type}\nID: {target_id}\nURL: {std_url}")
             return
 
+        if cmd == "/import":
+            lines = [line.strip() for line in text.splitlines()[1:] if line.strip()]
+            if not lines:
+                await message.answer("⚠️ Пришлите список строк с новой строки после /import.")
+                return
+
+            added_ok = 0
+            errors = []
+            for line in lines:
+                if line.lower().startswith("/add "):
+                    line = line[5:].strip()
+                l_parts = line.split()
+                if len(l_parts) < 3:
+                    errors.append(f"Неверный формат: {line}")
+                    continue
+                role = l_parts[0].lower()
+                if role not in ("admin", "active", "light", "both"):
+                    errors.append(f"Неизвестная роль ({role}): {line}")
+                    continue
+                url = l_parts[-1]
+                name = " ".join(l_parts[1:-1])
+                resolved = await resolve_vk_link(url)
+                if not resolved:
+                    errors.append(f"Не распознана ссылка: {url}")
+                    continue
+                target_id, target_type, std_url = resolved
+                await db.add_member(name=name, url=std_url, target_id=target_id, target_type=target_type, role=role)
+                added_ok += 1
+
+            res_msg = f"✅ Массовый импорт завершён! Добавлено/обновлено записей: {added_ok} из {len(lines)}."
+            if errors:
+                res_msg += "\n\n⚠️ Ошибки:\n" + "\n".join(errors[:10])
+            await message.answer(res_msg, dont_parse_links=1)
+            return
+
         if cmd == "/del" and len(parts) >= 2:
             identifier = parts[1]
             deleted = await db.delete_member(identifier)
