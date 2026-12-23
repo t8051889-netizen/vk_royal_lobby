@@ -109,9 +109,8 @@ async def send_chat_invites_after_link(applicant_id: int, plan: str, channel_url
         links_text = f"{ACTIVE_CHAT_LINKS}\n\n{LIGHT_CHAT_LINKS}\n\n{REPOST_CHAT_BLOCK}"
 
     full_msg = (
-        f"✅ @id{applicant_id} ({name}), ваше сообщество ({channel_url}) добавлено в общую базу клуба ({plan})!\n"
-        f"Теперь следующие новички будут подписываться и на вас.\n\n"
-        f"🚀 Добро пожаловать! Вот ваши ссылки для присоединения к чатам:\n\n"
+        f"✅ Ваше сообщество ({channel_url}) добавлено в общую базу клуба — теперь следующие новички будут подписываться и на вас!\n\n"
+        f"🎉 @id{applicant_id} ({name}), проверка пройдена! Добро пожаловать в клуб!\n\n"
         f"{links_text}"
     )
 
@@ -120,7 +119,8 @@ async def send_chat_invites_after_link(applicant_id: int, plan: str, channel_url
             peer_id=applicant_id,
             message=full_msg,
             random_id=0,
-            dont_parse_links=1
+            dont_parse_links=1,
+            disable_mentions=False
         )
         await group_api.messages.send(
             peer_id=LOBBY_PEER_ID,
@@ -129,14 +129,16 @@ async def send_chat_invites_after_link(applicant_id: int, plan: str, channel_url
                 f"📩 Ссылки-приглашения для входа в чаты отправлены вам в личные сообщения."
             ),
             random_id=0,
-            dont_parse_links=1
+            dont_parse_links=1,
+            disable_mentions=False
         )
     except Exception:
         await group_api.messages.send(
             peer_id=LOBBY_PEER_ID,
             message=full_msg,
             random_id=0,
-            dont_parse_links=1
+            dont_parse_links=1,
+            disable_mentions=False
         )
 
 async def try_delete_message(message: Message) -> None:
