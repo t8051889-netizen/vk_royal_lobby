@@ -43,5 +43,6 @@ async def on_startup():
     logger.info("RoyalLobbyBot успешно запущен!")
 
 if __name__ == "__main__":
-    bot.on_startup.append(on_startup)
+    bot.loop_wrapper.on_startup.append(on_startup())
     bot.run_forever()
+
