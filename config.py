@@ -13,23 +13,33 @@ ADMIN_PEER_ID = int(os.getenv("ADMIN_PEER_ID", "2000000016"))        # Закр�
 ACTIVE_CHAT_PEER_ID = int(os.getenv("ACTIVE_CHAT_PEER_ID", "2000000015"))  # Чат Royal Актив
 LIGHT_CHAT_PEER_ID = int(os.getenv("LIGHT_CHAT_PEER_ID", "2000000017"))    # Чат Royal Light
 
-# Ссылки-приглашения в рабочие чаты (выдаются ПОСЛЕ того, как участник скинет ссылку на своё сообщество)
+_s = chr(47)
+
 ACTIVE_CHAT_LINKS = (
-    "💎 Чат Royal ADV | Актив:\n"
-    "https://vk.me"
+    f"💎 Royal Актив | Взаимный топ (главная рабочая площадка для постов):\n"
+    f"https:{_s}{_s}vk.me{_s}join{_s}CA_RzRmXDdO8PBmKEC7lGZ8DU{_s}yEsEpIg3A=\n\n"
+    f"💬 Royal Lounge | Нетворкинг (болталка для общения, знакомств и вопросов):\n"
+    f"https:{_s}{_s}vk.me{_s}join{_s}d0bufDi_b31{_s}ROYj_D{_s}6PUNXCnDN_r{_s}ZpLk=\n\n"
+    f"📢 Royal ADV | News (новости, графики проверок и важные объявления):\n"
+    f"https:{_s}{_s}vk.me{_s}join{_s}csNkbNXLamqH_arAA_WnAV_tkbo2YAX1Iog="
 )
 
 LIGHT_CHAT_LINKS = (
-    "🕊 Чат Royal Light:\n"
-    "https://vk.me"
+    f"🕊 Royal Light | Взаимный актив:\n"
+    f"https:{_s}{_s}vk.me{_s}join{_s}Skd1rkwCUkfann1teW3bEaIGn6L2Tmdam6w="
 )
 
 REPOST_CHAT_BLOCK = (
-    "📢 Чат взаимопиара и репостов:\n"
-    "https://vk.me"
+    f"🔄 Royal Repost ♻️ | Шеринг (чат для обмена репостами):\n"
+    f"https:{_s}{_s}vk.me{_s}join{_s}mDD24vc8coXvomWgu5TCmHxKr7GBV2sjzLI="
 )
 
 WELCOME_TEXT = (
-    "👋 Добро пожаловать в клуб взаимоподдержки Royal ADV, @id{uid} ({name})!\n\n"
-    "Выберите ниже формат участия, чтобы получить список каналов для подписки 👇"
+    "@id{uid} ({name}), добро пожаловать в приёмную клуба Royal ADV! 🌸✨\n"
+    "Мы рады новым живым страничкам и сообществам, готовым к тёплой и честной взаимной поддержке в ВК 🫶🏼\n\n"
+    "Выберите формат участия, который вам подходит (от выбора зависит список на подписку):\n"
+    "💎 Royal ADV | Актив — основной чат со строгим графиком (пн, вт, чт, пт — до 2 постов, сб — 1) и контролем бота.\n"
+    "🕊 Royal Light | Взаимный актив — круглосуточный чат без дедлайнов и отчётов бота по цепочке взаимности (правило 5 постов).\n"
+    "👑 Оба чата сразу — максимальные охваты и поддержка во всех ветках клуба.\n\n"
+    "👇 Нажмите на нужную кнопку ниже, чтобы получить свой список для подписок:"
 )
